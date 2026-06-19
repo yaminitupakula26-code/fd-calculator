@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FD Calculator</title>
+    <link rel="stylesheet" href="style.css".
+</head>
+<body>
+
+<div class="container">
+    <h2>FD Calculator</h2>
+
+    <div class="box">
+        <label>Deposit Amount</label>
+        <input type="range" id="principal" min="1000" max="1000000" value="10000" oninput="showValues()">
+        <div class="value">₹ <span id="pValue">10000</span></div>
+    </div>
+
+    <div class="box">
+        <label>Rate of Interest (%)</label>
+        <input type="range" id="rate" min="1" max="18" value="7" oninput="showValues()">
+        <div class="value"><span id="rValue">7</span>%</div>
+    </div>
+
+    <div class="box">
+        <label>Years</label>
+        <input type="range" id="time" min="1" max="65" value="5" oninput="showValues()">
+        <div class="value"><span id="tValue">5</span> Years</div>
+    </div>
+
+    <button onclick="calculateFD()">Calculate</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function showValues() {
+    document.getElementById("pValue").innerText =
+        document.getElementById("principal").value;
+
+    document.getElementById("rValue").innerText =
+        document.getElementById("rate").value;
+
+    document.getElementById("tValue").innerText =
+        document.getElementById("time").value;
+}
+
+function calculateFD() {
+    let p = Number(document.getElementById("principal").value);
+    let r = Number(document.getElementById("rate").value);
+    let t = Number(document.getElementById("time").value);
+
+    let amount = p * Math.pow((1 + r / 100), t);
+    let interest = amount - p;
+
+    document.getElementById("result").innerHTML =
+        "Maturity Amount: ₹ " + amount.toFixed(2) +
+        "<br>Interest Earned: ₹ " + interest.toFixed(2);
+}
+</script>
+
+</body>
+</html>
